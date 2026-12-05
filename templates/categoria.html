@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniMarket - {{ titulo }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.css') }}" />
+</head>
+
+<body class="bg-light">
+  <!-- Navegação -->
+  <nav class="navbar navbar-dark bg-primary mb-4 shadow">
+    <div class="container">
+      <span class="navbar-brand mb-0 h1">🏷️ Gerenciamento de {{ titulo }}</span>
+      <a href="{{ url_for('index') }}" class="btn btn-outline-light btn-sm">Voltar ao Menu</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Formulário de Cadastro / Edição -->
+    <div class="card shadow-sm mb-5">
+      <div class="card-header {% if cat_edit %}bg-warning{% else %}bg-white{% endif %}">
+        <h5 class="mb-0">
+          {% if cat_edit %} ✏️ Editar {{ titulo }} (ID: {{ cat_edit.id }}) {%
+          else %} ➕ Cadastro de {{ titulo }} {% endif %}
+        </h5>
+      </div>
+      <div class="card-body">
+        <p class="text-muted mb-4">
+          Página destinada ao cadastro e organização das categorias dos
+          anúncios.
+        </p>
+        <form action="{% if cat_edit %}/categoria/editar/{{ cat_edit.id }}{% else %}/categoria/criar{% endif %}"
+          method="POST">
+          <div class="mb-3">
+            <label for="nome" class="form-label fw-semibold">Nome da Categoria:</label>
+            <input type="text" class="form-control" id="nome" name="nome"
+              value="{{ cat_edit.nome if cat_edit else '' }}" required />
+          </div>
+
+          <div class="mb-3">
+            <label for="descricao" class="form-label fw-semibold">Descrição:</label>
+            <textarea class="form-control" id="descricao" name="descricao" rows="3" required>
+{{ cat_edit.descricao if cat_edit else '' }}</textarea>
+          </div>
+
+          <div class="mt-4">
+            <button type="submit" class="btn {% if cat_edit %}btn-warning{% else %}btn-primary{% endif %}">
+              {{ 'Salvar Alterações' if cat_edit else 'Cadastrar Categoria' }}
+            </button>
+            {% if cat_edit %}
+            <a href="{{ url_for('categoria') }}" class="btn btn-secondary">Cancelar</a>
+            {% endif %}
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Tabela de Categorias Cadastradas -->
+    <div class="card shadow-sm">
+      <div class="card-header bg-white">
+        <h5 class="mb-0">📋 Categorias Cadastradas</h5>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-striped table-hover mb-0">
+            <thead class="table-dark">
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Descrição</th>
+                <th class="text-center">Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for categoria in categorias %}
+              <tr>
+                <td class="align-middle">{{ categoria.id }}</td>
+                <td class="align-middle fw-bold">{{ categoria.nome }}</td>
+                <td class="align-middle">{{ categoria.descricao }}</td>
+                <td class="text-center align-middle">
+                  <a href="{{ url_for('categoria', edit=categoria.id) }}"
+                    class="btn btn-sm btn-outline-primary">Editar</a>
+                  <a href="{{ url_for('deletar_categoria', id=categoria.id) }}" class="btn btn-sm btn-outline-danger"
+                    onclick="return confirm('Tem certeza que deseja excluir a categoria {{ categoria.nome }}?');">Deletar</a>
+                </td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="4" class="text-center py-4 text-muted">
+                  Nenhuma categoria cadastrada ainda.
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <br /><br />
+</body>
+
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniMarket - Relatório de Vendas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.css') }}" />
+</head>
+
+<body class="bg-light">
+  <nav class="navbar navbar-dark bg-dark mb-4 shadow">
+    <div class="container">
+      <span class="navbar-brand mb-0 h1">📈 Relatório de Vendas</span>
+      <a href="{{ url_for('index') }}" class="btn btn-outline-light btn-sm">Voltar ao Menu</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white">
+        <h5 class="mb-0">Relatório Geral de Vendas</h5>
+        <small class="text-muted">Página destinada à consulta de todas as vendas realizadas pelos
+          usuários.</small>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-striped table-hover mb-0">
+            <thead class="table-dark">
+              <tr>
+                <th>ID Venda</th>
+                <th>Vendedor</th>
+                <th>Produto Vendido</th>
+                <th>Comprador (Cliente)</th>
+                <th>Qtd</th>
+                <th>Valor Recebido</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for venda in vendas %}
+              <tr>
+                <td class="align-middle fw-bold">{{ venda.id }}</td>
+                <td class="align-middle">{{ venda.anuncio.usuario.nome }}</td>
+                <td class="align-middle">{{ venda.anuncio.titulo }}</td>
+                <td class="align-middle">{{ venda.usuario.nome }}</td>
+                <td class="align-middle">{{ venda.quantidade }}</td>
+                <td class="align-middle text-success fw-bold">
+                  R$ {{ "%.2f"|format(venda.valor_total) }}
+                </td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="6" class="text-center py-4 text-muted">
+                  Nenhuma venda registrada no sistema ainda.
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <br /><br />
+</body>
+
+</html>

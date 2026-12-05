@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniMarket - Plataforma de E-commerce</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.css') }}" />
+</head>
+
+<body class="bg-light">
+  <!-- Barra de Navegação Superior -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-5 shadow">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">🛒 UniMarket</a>
+      <div class="d-flex align-items-center">
+        <!-- Se estiver logado mostra o nome e o botão de Sair, senão, mostra Entrar -->
+        {% if current_user.is_authenticated %}
+        <span class="navbar-text text-white me-3">Olá, <strong>{{ current_user.nome }}</strong>!</span>
+        <a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm">Sair</a>
+        {% else %}
+        <a href="{{ url_for('login') }}" class="btn btn-light btn-sm me-2">Entrar</a>
+        <a href="{{ url_for('cadastro') }}" class="btn btn-outline-light btn-sm">Cadastrar</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <!-- Painel de Controle -->
+  <div class="container">
+    <h2 class="text-center mb-4 text-secondary">Painel de Controle</h2>
+
+    <div class="row g-4">
+      <!-- Linha 1: Cadastros Básicos -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body text-center">
+            <h4 class="card-title">👥 Usuários</h4>
+            <p class="card-text text-muted">Gerencie as contas do sistema.</p>
+            <a href="{{ url_for('usuario') }}" class="btn btn-primary w-100">Acessar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body text-center">
+            <h4 class="card-title">📦 Anúncios</h4>
+            <p class="card-text text-muted">
+              Administre os produtos à venda.
+            </p>
+            <a href="{{ url_for('anuncio') }}" class="btn btn-primary w-100">Acessar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body text-center">
+            <h4 class="card-title">🏷️ Categorias</h4>
+            <p class="card-text text-muted">Organize os tipos de produtos.</p>
+            <a href="{{ url_for('categoria') }}" class="btn btn-primary w-100">Acessar</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Linha 2: Interações -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body text-center">
+            <h4 class="card-title">❓ Perguntas</h4>
+            <p class="card-text text-muted">Dúvidas feitas nos anúncios.</p>
+            <a href="{{ url_for('pergunta') }}" class="btn btn-outline-primary w-100">Acessar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body text-center">
+            <h4 class="card-title">💬 Respostas</h4>
+            <p class="card-text text-muted">Respostas dadas aos clientes.</p>
+            <a href="{{ url_for('resposta') }}" class="btn btn-outline-primary w-100">Acessar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body text-center">
+            <h4 class="card-title">❤️ Favoritos</h4>
+            <p class="card-text text-muted">Lista de itens salvos.</p>
+            <a href="{{ url_for('favoritos') }}" class="btn btn-outline-primary w-100">Acessar</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Linha 3: Vendas e Relatórios -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0 bg-success text-white">
+          <div class="card-body text-center">
+            <h4 class="card-title">🛍️ Compras</h4>
+            <p class="card-text">Registro de todos os pedidos.</p>
+            <a href="{{ url_for('compra') }}" class="btn btn-light w-100 text-success fw-bold">Acessar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0 bg-dark text-white">
+          <div class="card-body text-center">
+            <h4 class="card-title">📊 Relatório de Vendas</h4>
+            <p class="card-text">Visão geral do faturamento.</p>
+            <a href="{{ url_for('relatorio_vendas') }}" class="btn btn-outline-light w-100">Visualizar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0 bg-dark text-white">
+          <div class="card-body text-center">
+            <h4 class="card-title">📈 Relatório de Compras</h4>
+            <p class="card-text">Visão detalhada das compras.</p>
+            <a href="{{ url_for('relatorio_compras') }}" class="btn btn-outline-light w-100">Visualizar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

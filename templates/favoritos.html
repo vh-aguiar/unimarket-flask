@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniMarket - {{ titulo }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.css') }}">
+  </head>
+  <body class="bg-light">
+
+    <nav class="navbar navbar-dark bg-danger mb-4 shadow">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1">❤️ Gerenciamento de {{ titulo }}</span>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-light btn-sm">Voltar ao Menu</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Formulário -->
+        <div class="card shadow-sm mb-5">
+            <div class="card-header {% if fav_edit %}bg-warning{% else %}bg-white{% endif %}">
+                <h5 class="mb-0">
+                    {% if fav_edit %}✏️ Editar {{ titulo }} (ID: {{ fav_edit.id }}){% else %}➕ Adicionar aos {{ titulo }}{% endif %}
+                </h5>
+            </div>
+            <div class="card-body">
+                <form action="{% if fav_edit %}/favorito/editar/{{ fav_edit.id }}{% else %}/favorito/criar{% endif %}" method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Usuário:</label>
+                            <select class="form-select" name="usuario_id" required>
+                                <option value="">Selecione...</option>
+                                {% for u in usuarios %}
+                                <option value="{{ u.id }}" {% if fav_edit and fav_edit.usuario_id == u.id %}selected{% endif %}>{{ u.nome }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Anúncio para Favoritar:</label>
+                            <select class="form-select" name="anuncio_id" required>
+                                <option value="">Selecione...</option>
+                                {% for a in anuncios %}
+                                <option value="{{ a.id }}" {% if fav_edit and fav_edit.anuncio_id == a.id %}selected{% endif %}>{{ a.titulo }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <button type="submit" class="btn {% if fav_edit %}btn-warning{% else %}btn-danger{% endif %}">
+                            {{ 'Salvar Alterações' if fav_edit else 'Adicionar aos Favoritos' }}
+                        </button>
+                        {% if fav_edit %}<a href="{{ url_for('favoritos') }}" class="btn btn-secondary">Cancelar Edição</a>{% endif %}
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tabela -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">⭐ Meus Favoritos</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Usuário (ID)</th>
+                                <th>Anúncio (ID)</th>
+                                <th class="text-center">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for f in favoritos %}
+                            <tr>
+                                <td class="align-middle">{{ f.id }}</td>
+                                <td class="align-middle">{{ f.usuario_id }}</td>
+                                <td class="align-middle">{{ f.anuncio_id }}</td>
+                                <td class="text-center align-middle">
+                                    <a href="{{ url_for('favoritos', edit=f.id) }}" class="btn btn-sm btn-outline-primary">Editar</a>
+                                    <a href="{{ url_for('deletar_favorito', id=f.id) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Tem certeza que deseja excluir?');">Deletar</a>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="4" class="text-center py-4 text-muted">Nenhum favorito registrado.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br><br>
+  </body>
+</html>
